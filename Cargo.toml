@@ -1,0 +1,46 @@
+[package]
+name = "needle-search"
+authors = ["Quver"]
+version = "1.0.0"
+edition = "2024"
+description = "Portable file search"
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[dependencies]
+zstd = { version = "0.14", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita-notitle"] }
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"] }
+embedded-graphics = "0.8"
+kolibri-embedded-gui = { version = "0.1", default-features = false }
+regex = "1.13"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+walkdir = "2.5"
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+trash = { version = "5.4", default-features = false, features = ["coinit_apartmentthreaded", "freedesktop"] }
+notify = { version = "9.0", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+debug = false
+strip = true
+debug-assertions = false
+panic = "abort"
+incremental = true
+
+[[bin]]
+name = "needle"
+path = "src/main.rs"
+
+[profile.dev]
+debug = 0
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Threading", "Win32_System_Console", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", default-features = false, features = ["fs", "std"] }
